@@ -312,7 +312,7 @@ export default function InvoiceDetailPage() {
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 py-8 px-4 sm:px-6">
-      <div className="max-w-4xl mx-auto space-y-6">
+      <div className="max-w-4xl mx-auto space-y-6 min-w-0">
         {/* Top Nav */}
         <div className="flex items-center justify-between">
           <Link
@@ -392,14 +392,20 @@ export default function InvoiceDetailPage() {
             <h2 className="text-xs font-medium text-slate-400 uppercase tracking-wider mb-3">
               Line Items
             </h2>
-            <div className="border border-slate-800 rounded-xl overflow-hidden">
-              <table className="w-full text-left border-collapse text-sm">
+            <div className="border border-slate-800 rounded-xl overflow-x-auto w-full">
+              <table className="w-full min-w-[480px] text-left border-collapse text-sm">
                 <thead>
                   <tr className="bg-slate-950/70 border-b border-slate-800 text-xs text-slate-400">
-                    <th className="py-3 px-4">Description</th>
-                    <th className="py-3 px-4 text-right">Qty</th>
-                    <th className="py-3 px-4 text-right">Unit Price</th>
-                    <th className="py-3 px-4 text-right">Subtotal</th>
+                    <th className="py-3 px2.5 sm:px-4">Description</th>
+                    <th className="py-3 px-2.5 sm:px-4 text-right whitespace-nowrap">
+                      Qty
+                    </th>
+                    <th className="py-3 px-2.5 sm:px-4 text-right whitespace-nowrap">
+                      Unit Price
+                    </th>
+                    <th className="py-3 px-2.5 sm:px-4 text-right whitespace-nowrap">
+                      Subtotal
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-800/70">
@@ -410,20 +416,21 @@ export default function InvoiceDetailPage() {
                         : typeof item.unitPrice === "number"
                           ? item.unitPrice
                           : (item.unitPriceKobo || 0) / 100;
+                    const quantity = item.quantity ?? 1;
                     const subtotal = unitNaira * (item.quantity || 1);
 
                     return (
                       <tr key={item.id || index}>
-                        <td className="py-3 px-4 text-slate-200">
+                        <td className="py-3 px:2.5 sm:px-4 text-slate-200">
                           {item.description}
                         </td>
-                        <td className="py-3 px-4 text-right text-slate-300">
+                        <td className="py-3 px-2.5 sm:px-4 text-right text-slate-300 whitespace-nowrap">
                           {item.quantity}
                         </td>
-                        <td className="py-3 px-4 text-right font-mono text-slate-300">
+                        <td className="py-3 px-2.5 sm:px-4 text-right font-mono text-slate-300 whitespace-nowrap">
                           {formatCurrency(unitNaira)}
                         </td>
-                        <td className="py-3 px-4 text-right font-mono font-medium text-white">
+                        <td className="py-3 px-2.5 sm:px-4 text-right font-mono text-slate-300 whitespace-nowrap">
                           {formatCurrency(subtotal)}
                         </td>
                       </tr>
