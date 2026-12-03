@@ -109,7 +109,13 @@ export default function DashboardPage() {
 
   const sumByStatus = (status) =>
     invoices
-      .filter((inv) => (status ? inv.status === status : true))
+      .filter((inv) => {
+        if (!status) return true;
+        return Array.isArray(status)
+          ? status.includes(inv.status)
+          : inv.status === status;
+      })
+
       .reduce((acc, inv) => {
         const val =
           typeof inv.totalNaira === "number"
@@ -121,7 +127,11 @@ export default function DashboardPage() {
   const filteredInvoices =
     filter === "ALL"
       ? invoices
-      : invoices.filter((inv) => inv.status === filter);
+      : filter === "RELEASED"
+        ? invoices.filter(
+            (inv) => inv.status === "RELEASED" || inv.status === "PAID",
+          )
+        : invoices.filter((inv) => inv.status === filter);
 
   const formatSummaryCurrency = (amount) =>
     new Intl.NumberFormat("en-NG", {
@@ -202,15 +212,19 @@ export default function DashboardPage() {
 
           <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5">
             <div className="flex items-center justify-between text-slate-400 text-xs font-medium mb-2">
-              <span>RELEASED FUNDS</span>
+              <span>PAID & RELEASED</span>
               <CheckCircle2 className="w-4 h-4 text-emerald-400" />
             </div>
             <p className="text-2xl font-semibold text-emerald-400">
-              {formatSummaryCurrency(sumByStatus("RELEASED"))}
+              {formatSummaryCurrency(sumByStatus(["RELEASED", "PAID"]))}
             </p>
             <p className="text-xs text-slate-500 mt-1">
-              {invoices.filter((i) => i.status === "RELEASED").length} completed
-              invoice(s)
+              {
+                invoices.filter(
+                  (i) => i.status === "RELEASED" || i.status === "PAID",
+                ).length
+              }{" "}
+              completed invoice(s)
             </p>
           </div>
         </div>
